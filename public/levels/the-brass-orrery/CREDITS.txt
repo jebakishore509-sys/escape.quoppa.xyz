@@ -8,7 +8,9 @@ My own work (assisted by Gemini), released under CC0:
   assets/images/orrery-lit.svg
   assets/images/orrery-running.svg
   assets/images/workbench-bg.svg
+  assets/images/workbench-cleared.svg
   assets/images/chart-desk-bg.svg
+  assets/images/chart-desk-open.svg
   assets/images/orrery-closeup-bg.svg
   assets/images/orrery-closeup-plaque.svg
   assets/images/alcove-closeup-bg.svg

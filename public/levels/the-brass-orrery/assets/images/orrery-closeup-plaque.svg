@@ -33,5 +33,5 @@
     <stop offset="100%" stop-color="#f5b841" stop-opacity="0.15"/>
   </linearGradient>
 </defs>
-<line x1="590" y1="250" x2="590" y2="540" stroke="#d9c398" stroke-width="8"/><polygon points="530,540 650,540 625,650 555,650" fill="url(#brass)" stroke="#fff0be" stroke-width="4"/><rect x="415" y="685" width="350" height="90" rx="8" fill="#231a10" stroke="#f2d27a" stroke-width="3"/><text x="590" y="742" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#fff0be" letter-spacing="3">MOON · EYE · STAR</text>
+<line x1="590" y1="250" x2="590" y2="540" stroke="#d9c398" stroke-width="8"/><polygon points="530,540 650,540 625,650 555,650" fill="url(#brass)" stroke="#fff0be" stroke-width="4"/><rect x="375" y="680" width="430" height="100" rx="8" fill="#231a10" stroke="#f2d27a" stroke-width="3"/><text x="590" y="726" text-anchor="middle" font-family="Georgia, serif" font-size="23" fill="#fff0be" letter-spacing="2">SUN · HOURGLASS · MOON</text><text x="590" y="758" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#c9973e" letter-spacing="2">BASE MARK — APPLY SOLSTICE OFFSET</text>
 </svg>

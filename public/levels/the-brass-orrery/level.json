@@ -15,6 +15,7 @@
     "weight_found": false,
     "chart_aligned": false,
     "cord_found": false,
+    "ephemeris_read": false,
     "pendulum_ready": false,
     "drive_repaired": false,
     "lamp_aligned": false,
@@ -92,51 +93,91 @@
       "type": "clutter",
       "title": "Workbench Clutter",
       "image": "assets/images/clutter-bench.svg",
-      "prompt": "Clear the astronomer's tools aside to uncover the brass counterweight.",
+      "prompt": "Search the crowded workbench to uncover the brass counterweight among Clara's tools.",
       "onSolve": [
         { "type": "giveItem", "itemId": "brass-weight" },
         { "type": "setFlag", "flag": "weight_found", "value": true },
-        { "type": "showDialogue", "text": "Beneath the lens cloth lies a heavy brass counterweight." }
+        { "type": "showDialogue", "text": "Tucked beneath the edge of the lens cloth, you recover the heavy brass counterweight." }
       ],
       "targets": [
         {
           "id": "calipers",
           "label": "Brass calipers",
           "polygon": [
-            { "x": 15, "y": 25 },
-            { "x": 35, "y": 25 },
-            { "x": 35, "y": 65 },
-            { "x": 15, "y": 65 }
+            { "x": 6, "y": 36 },
+            { "x": 22, "y": 36 },
+            { "x": 22, "y": 75 },
+            { "x": 6, "y": 75 }
           ]
         },
         {
           "id": "atlas",
           "label": "Star atlas",
           "polygon": [
-            { "x": 40, "y": 15 },
-            { "x": 70, "y": 15 },
-            { "x": 70, "y": 50 },
-            { "x": 40, "y": 50 }
+            { "x": 26, "y": 9 },
+            { "x": 52, "y": 9 },
+            { "x": 52, "y": 38 },
+            { "x": 26, "y": 38 }
+          ]
+        },
+        {
+          "id": "sextant",
+          "label": "Pocket sextant",
+          "polygon": [
+            { "x": 53, "y": 12 },
+            { "x": 71, "y": 12 },
+            { "x": 71, "y": 41 },
+            { "x": 53, "y": 41 }
+          ]
+        },
+        {
+          "id": "prism",
+          "label": "Spare glass prism",
+          "polygon": [
+            { "x": 23, "y": 43 },
+            { "x": 38, "y": 43 },
+            { "x": 38, "y": 67 },
+            { "x": 23, "y": 67 }
+          ]
+        },
+        {
+          "id": "loupe",
+          "label": "Jeweler's loupe",
+          "polygon": [
+            { "x": 40, "y": 48 },
+            { "x": 52, "y": 48 },
+            { "x": 52, "y": 68 },
+            { "x": 40, "y": 68 }
+          ]
+        },
+        {
+          "id": "inkwell",
+          "label": "Inkwell & quill",
+          "polygon": [
+            { "x": 73, "y": 57 },
+            { "x": 92, "y": 57 },
+            { "x": 92, "y": 85 },
+            { "x": 73, "y": 85 }
           ]
         },
         {
           "id": "cloth",
-          "label": "Lens cloth",
+          "label": "Folded lens cloth",
           "polygon": [
-            { "x": 60, "y": 55 },
-            { "x": 85, "y": 55 },
-            { "x": 85, "y": 85 },
-            { "x": 60, "y": 85 }
+            { "x": 52, "y": 50 },
+            { "x": 74, "y": 50 },
+            { "x": 74, "y": 77 },
+            { "x": 52, "y": 77 }
           ]
         },
         {
           "id": "brass-weight",
           "label": "Brass counterweight",
           "polygon": [
-            { "x": 28, "y": 55 },
-            { "x": 48, "y": 55 },
-            { "x": 48, "y": 85 },
-            { "x": 28, "y": 85 }
+            { "x": 47, "y": 69 },
+            { "x": 60, "y": 69 },
+            { "x": 60, "y": 89 },
+            { "x": 47, "y": 89 }
           ]
         }
       ]
@@ -170,7 +211,29 @@
         { "type": "setFlag", "flag": "chart_aligned", "value": true },
         { "type": "giveItem", "itemId": "braided-cord" },
         { "type": "setFlag", "flag": "cord_found", "value": true },
-        { "type": "showDialogue", "text": "The desk drawer clicks open. Inside is a coil of braided drive cord." }
+        { "type": "showDialogue", "text": "The desk drawer clicks open! Inside you find a coil of braided drive cord and Clara's Solstice Ephemeris ledger." }
+      ]
+    },
+    {
+      "id": "solstice-ephemeris",
+      "type": "note",
+      "title": "Clara's Solstice Ephemeris",
+      "style": "parchment",
+      "paper": "aged",
+      "ink": "brown",
+      "onSolve": [
+        { "type": "setFlag", "flag": "ephemeris_read", "value": true },
+        { "type": "addClue", "clueId": "clue-ephemeris", "quiet": true }
+      ],
+      "pages": [
+        {
+          "heading": "Escapement Solstice Correction",
+          "body": "The winter solstice escapement runs one notch ahead of the pedestal's base mark.\n\nRead the three symbols on the pedestal plaque, then advance each ring one step forward in its engraved ring order before engaging the clutch."
+        },
+        {
+          "heading": "North Alcove Eclipse Drift",
+          "body": "The cracked prism shifts the raw transit projected onto the North Alcove slate. To obtain the true vault code, apply each planet's solstice offset to its projected digit (wrapping 9 -> 0):\n\n• Comet (1st): +1\n• Ringed planet (2nd): +1\n• Crescent (3rd): +1\n• Sun (4th): -2"
+        }
       ]
     },
     {
@@ -200,17 +263,17 @@
       "id": "escapement-dial",
       "type": "dial",
       "title": "Escapement Clutch",
-      "prompt": "Set the three brass rings to the calibration revealed when the counterweight engaged.",
+      "prompt": "Set the three brass rings using the pedestal base mark combined with Clara's Solstice Ephemeris.",
       "rings": [
         ["sun", "moon", "star", "key"],
-        ["hourglass", "eye", "clock", "bell"],
+        ["hourglass", "eye", "gear", "anchor"],
         ["sun", "moon", "star", "key"]
       ],
       "solution": ["moon", "eye", "star"],
       "onSolve": [
         { "type": "setFlag", "flag": "orrery_running", "value": true },
         { "type": "addClue", "clueId": "clue-eclipse-cipher", "quiet": true },
-        { "type": "showDialogue", "text": "The escapement catches with a steady tick! The brass planets sweep into alignment, projecting '5924' onto the North Dome Alcove." }
+        { "type": "showDialogue", "text": "The escapement catches with a steady tick! The brass planets sweep into alignment, projecting raw transit '4816' onto the North Dome Alcove." }
       ]
     },
     {
@@ -220,7 +283,7 @@
       "mode": "numeric",
       "finish": "brass",
       "solution": "5924",
-      "prompt": "Enter the four-digit eclipse cipher projected onto the alcove wall.",
+      "prompt": "Apply the Solstice Ephemeris offsets to the raw transit projected on the alcove wall and enter the 4-digit vault code.",
       "onSolve": [
         { "type": "setFlag", "flag": "vault_open", "value": true },
         { "type": "giveItem", "itemId": "dome-exit-key" },
@@ -339,6 +402,17 @@
           "depth": "background",
           "src": "assets/images/workbench-bg.svg",
           "parallax": 5
+        },
+        {
+          "id": "wb-cleared",
+          "name": "Cleared workbench",
+          "depth": "midground",
+          "src": "assets/images/workbench-cleared.svg",
+          "parallax": 5,
+          "visible": false,
+          "states": [
+            { "when": [{ "type": "flagEquals", "flag": "weight_found", "value": true }], "visible": true }
+          ]
         }
       ],
       "hotspots": [
@@ -376,7 +450,7 @@
             {
               "id": "clutter-done",
               "when": [{ "type": "flagEquals", "flag": "weight_found", "value": true }],
-              "then": [{ "type": "showDialogue", "text": "Only calipers, star charts, and a lens cloth remain." }]
+              "then": [{ "type": "showDialogue", "text": "The bench clutter is pushed aside and the spot where the counterweight lay is bare." }]
             },
             {
               "id": "open-clutter",
@@ -434,6 +508,17 @@
           "depth": "background",
           "src": "assets/images/chart-desk-bg.svg",
           "parallax": 5
+        },
+        {
+          "id": "desk-drawer-open",
+          "name": "Open chart desk drawer",
+          "depth": "midground",
+          "src": "assets/images/chart-desk-open.svg",
+          "parallax": 5,
+          "visible": false,
+          "states": [
+            { "when": [{ "type": "flagEquals", "flag": "chart_aligned", "value": true }], "visible": true }
+          ]
         }
       ],
       "hotspots": [
@@ -445,14 +530,14 @@
           "polygon": [
             { "x": 33, "y": 46 },
             { "x": 67, "y": 46 },
-            { "x": 67, "y": 72 },
-            { "x": 33, "y": 72 }
+            { "x": 67, "y": 80 },
+            { "x": 33, "y": 80 }
           ],
           "rules": [
             {
               "id": "desk-done",
               "when": [{ "type": "flagEquals", "flag": "chart_aligned", "value": true }],
-              "then": [{ "type": "showDialogue", "text": "The three brass star plates sit flush in their recesses. The drawer is empty now." }]
+              "then": [{ "type": "openPuzzle", "puzzleId": "solstice-ephemeris" }]
             },
             {
               "id": "open-chart-plates",
@@ -506,7 +591,7 @@
             {
               "id": "drive-already-repaired",
               "when": [{ "type": "flagEquals", "flag": "drive_repaired", "value": true }],
-              "then": [{ "type": "showDialogue", "text": "The counterweight hangs steady. Beneath it, the revealed brass plaque reads: MOON · EYE · STAR." }]
+              "then": [{ "type": "showDialogue", "text": "The counterweight hangs steady. Beneath it, the revealed brass plaque reads: BASE MARK: SUN · HOURGLASS · MOON." }]
             },
             {
               "id": "hang-pendulum",
@@ -515,7 +600,7 @@
                 { "type": "consumeItem", "itemId": "weighted-pendulum" },
                 { "type": "setFlag", "flag": "drive_repaired", "value": true },
                 { "type": "addClue", "clueId": "clue-drive-plaque", "quiet": true },
-                { "type": "showDialogue", "text": "The weighted pendulum settles onto the hook and the lower gears engage! As the cover drops away, a brass plaque appears: MOON · EYE · STAR." }
+                { "type": "showDialogue", "text": "The weighted pendulum settles onto the hook and the lower gears engage! As the cover drops away, a brass plaque appears: BASE MARK: SUN · HOURGLASS · MOON." }
               ]
             },
             {
@@ -681,7 +766,7 @@
       {
         "id": "st-drive",
         "when": [{ "type": "flagEquals", "flag": "drive_repaired", "value": true }],
-        "text": "Stage 1 complete: the counterweight drive is turning and revealed the escapement mark MOON · EYE · STAR."
+        "text": "Stage 1 complete: the counterweight drive is turning and revealed the base mark SUN · HOURGLASS · MOON."
       },
       {
         "id": "st-lamp",
@@ -691,7 +776,7 @@
       {
         "id": "st-running",
         "when": [{ "type": "flagEquals", "flag": "orrery_running", "value": true }],
-        "text": "Stage 3 complete: the running orrery projects the eclipse cipher 5924 onto the North Dome Alcove."
+        "text": "Stage 3 complete: the running orrery projects raw transit 4816 onto the North Dome Alcove."
       }
     ],
     "clues": [
@@ -703,15 +788,22 @@
         "said": true
       },
       {
+        "id": "clue-ephemeris",
+        "title": "Clara's Solstice Ephemeris",
+        "text": "Escapement: advance each ring +1 step from the pedestal base mark. Vault code: apply Comet +1, Ringed +1, Crescent +1, Sun -2 to the projected raw transit.",
+        "personId": "clara-vance",
+        "said": true
+      },
+      {
         "id": "clue-drive-plaque",
         "title": "Drive calibration plaque",
-        "text": "Revealed beneath the counterweight cover: MOON · EYE · STAR.",
+        "text": "Revealed beneath the counterweight cover: BASE MARK SUN · HOURGLASS · MOON.",
         "personId": "clara-vance"
       },
       {
         "id": "clue-eclipse-cipher",
-        "title": "Projected eclipse cipher",
-        "text": "The running orrery projects 5924 onto the North Dome Alcove.",
+        "title": "Projected raw transit",
+        "text": "The running orrery projects raw transit 4816 (Comet · Ringed · Crescent · Sun) onto the North Dome Alcove.",
         "personId": "clara-vance"
       }
     ]
@@ -737,6 +829,13 @@
       "viewIds": ["chart-desk"],
       "when": [],
       "done": [{ "type": "flagEquals", "flag": "chart_aligned", "value": true }]
+    },
+    {
+      "id": "t-read-ephemeris",
+      "text": "Read Clara's Solstice Ephemeris in the open chart desk drawer",
+      "viewIds": ["chart-desk", "orrery-drive-closeup", "dome-alcove-closeup"],
+      "when": [{ "type": "flagEquals", "flag": "chart_aligned", "value": true }],
+      "done": [{ "type": "flagEquals", "flag": "ephemeris_read", "value": true }]
     },
     {
       "id": "t-hang-drive",
@@ -780,8 +879,8 @@
       "requiredFlagNotSet": "weight_found",
       "when": [],
       "viewIds": ["workbench-wall", "dome-center"],
-      "nudgeText": "Check the cluttered bench on the east wall; Clara wrote that the counterweight rolled beneath her tools.",
-      "explicitSolutionText": "Go right to the East Workbench, click the Workbench Clutter, and clear the calipers, star atlas, and lens cloth to pick up the Brass counterweight."
+      "nudgeText": "Search the cluttered bench on the east wall carefully; Clara wrote that the counterweight rolled beneath her tools.",
+      "explicitSolutionText": "Go right to the East Workbench, click the Workbench Clutter, and find all 8 tools—including the Brass counterweight tucked under the lower edge of the folded lens cloth."
     },
     {
       "id": "h-align-chart",
@@ -820,16 +919,16 @@
       "requiredFlagNotSet": "orrery_running",
       "when": [{ "type": "flagEquals", "flag": "lamp_aligned", "value": true }],
       "viewIds": ["orrery-drive-closeup", "dome-center"],
-      "nudgeText": "Look at the brass plaque revealed beneath the counterweight when you hung the pendulum.",
-      "explicitSolutionText": "Open the Escapement Clutch Dial and set the three rings to MOON, EYE, STAR."
+      "nudgeText": "Combine the base mark on the pedestal plaque (SUN · HOURGLASS · MOON) with Clara's Solstice Ephemeris inside the open chart desk drawer.",
+      "explicitSolutionText": "Per Clara's Solstice Ephemeris, advance each ring one step forward from SUN, HOURGLASS, MOON to set the Escapement Clutch Dial to MOON, EYE, STAR."
     },
     {
       "id": "h-open-vault",
       "requiredFlagNotSet": "vault_open",
       "when": [{ "type": "flagEquals", "flag": "orrery_running", "value": true }],
       "viewIds": ["dome-alcove-closeup", "dome-center"],
-      "nudgeText": "The running orrery is projecting a four-digit number onto the North Dome Alcove.",
-      "explicitSolutionText": "Open the North Dome Alcove close-up and enter 5924 into the Vault Keypad to get the Dome exit key."
+      "nudgeText": "Combine the raw transit (4816) projected onto the North Dome Alcove with the planetary offsets in Clara's Solstice Ephemeris.",
+      "explicitSolutionText": "Apply the Solstice Ephemeris offsets (Comet +1, Ringed +1, Crescent +1, Sun -2) to 4816 to get 5924, then enter 5924 into the North Alcove Vault Keypad."
     },
     {
       "id": "h-unlock-door",

@@ -33,5 +33,5 @@
     <stop offset="100%" stop-color="#f5b841" stop-opacity="0.15"/>
   </linearGradient>
 </defs>
-<ellipse cx="960" cy="330" rx="380" ry="130" fill="url(#sunGlow)" opacity="0.55"/><text x="960" y="348" text-anchor="middle" font-family="Georgia, serif" font-size="112" font-weight="bold" fill="#fff5cc" letter-spacing="24">5924</text><text x="960" y="420" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#f2d27a">ECLIPSE ALIGNMENT CIPHER</text>
+<ellipse cx="960" cy="325" rx="390" ry="145" fill="url(#sunGlow)" opacity="0.55"/><text x="960" y="328" text-anchor="middle" font-family="Georgia, serif" font-size="108" font-weight="bold" fill="#fff5cc" letter-spacing="28">4816</text><text x="960" y="382" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#ffe7a3" letter-spacing="6">COMET · RINGED · CRESCENT · SUN</text><text x="960" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#f2d27a">RAW TRANSIT — APPLY SOLSTICE EPHEMERIS</text>
 </svg>
